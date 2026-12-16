@@ -218,53 +218,26 @@ lampBtn.addEventListener('click', () => {
   lampBtn.lastChild.textContent = on ? 'Lamp is lit' : 'Light the lamp';
 });
 
-// Bell: a few inharmonic partials with a slow decay, made with WebAudio (no sound files needed)
+// Bell: a few inharmonic partials with a slow decay, made with WebAudio
 let ctx;
-document.getElementById('bellBtn').addEventListener('click', () => {
+document.getElementById('bellBtn').addEventListener('click', async () => {
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== 'running') await ctx.resume(); // wake audio if the browser paused it
     const now = ctx.currentTime;
     [880, 1320, 2217, 3010].forEach((f, i) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = f;
+      o.type = 'sine';
+      o.frequency.value = f;
       g.gain.setValueAtTime(0.25 / (i + 1), now);
       g.gain.exponentialRampToValueAtTime(0.0001, now + 3.5 - i * 0.5);
       o.connect(g).connect(ctx.destination);
-      o.start(now); o.stop(now + 3.6);
+      o.start(now);
+      o.stop(now + 3.6);
     });
-  } catch (e) { /* audio unavailable; fail quietly */ }
-});
-
-// Offerings on the tray
-const offered = [];
-document.getElementById('plate').addEventListener('click', e => {
-  if (e.target.tagName !== 'BUTTON') return;
-  const item = e.target.textContent;
-  if (!offered.includes(item)) offered.push(item);
-  document.getElementById('offered').textContent = 'On the tray: ' + offered.join(', ') + '.';
-});
-
-// Petitions (in-page only)
-document.getElementById('petBtn').addEventListener('click', () => {
-  const t = document.getElementById('petition');
-  const text = t.value.trim();
-  if (!text) return;
-  const p = document.createElement('p');
-  p.textContent = text;
-  document.getElementById('petitions').prepend(p);
-  t.value = '';
-});
-
-// Prasad blessings
-const blessings = [
-  'May your tray be full and your line be short.',
-  'May the soup be hot and the staff be thanked.',
-  'May you never eat alone tonight.',
-  'May the last portion always be yours.',
-  'May every hand that fed you be fed in turn.'
-];
-document.getElementById('prasadBtn').addEventListener('click', () => {
-  document.getElementById('blessing').textContent = blessings[Math.floor(Math.random() * blessings.length)];
+  } catch (e) {
+    console.error('Bell failed:', e);
+  }
 });
 </script>
 </body>
