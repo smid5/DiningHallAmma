@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#12302b; --night2:#1b4039; --marigold:#f2a900; --hibiscus:#b5173a;
+  --night:#C41E3A; --night2:#FFB8B8; --marigold:#f2a900; --hibiscus:#b5173a;
   --steel:#d9dee2; --rice:#fbf8f0; --ink:#1a1a17;
   --display:'Rozha One', Georgia, serif; --body:'Mukta', system-ui, sans-serif;
 }
@@ -36,21 +36,44 @@ section{max-width:46rem;margin:0 auto;padding:4.5rem 1.4rem}
   text-align:center;color:var(--ink);padding:1.4rem;overflow:hidden;background:var(--rice)}
 .thali-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .thali-inner span{font-size:.95rem}
+  
+/* controls and lighting effects */
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
 
-/* lamp and bell */
-.controls{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
-button{font:inherit;cursor:pointer;border:2px solid var(--marigold);background:transparent;color:var(--rice);
-  padding:.55rem 1.2rem;border-radius:2rem}
-button:hover,button[aria-pressed="true"]{background:var(--marigold);color:var(--ink)}
-.lamp{display:inline-block;width:2.4rem;height:1.4rem;position:relative;vertical-align:middle;margin-right:.5rem}
-.lamp::before{content:"";position:absolute;bottom:0;left:0;right:0;height:.8rem;background:var(--hibiscus);border-radius:0 0 2rem 2rem}
-.flame{position:absolute;left:50%;bottom:.7rem;width:.7rem;height:1.1rem;margin-left:-.35rem;background:linear-gradient(#fff3b0,var(--marigold));
-  border-radius:50% 50% 50% 50%/70% 70% 30% 30%;opacity:0;transform:scale(.2);transition:opacity .3s,transform .3s;transform-origin:bottom}
-.lit .flame{opacity:1;transform:scale(1);animation:flicker 1.4s infinite alternate}
-@keyframes flicker{to{transform:scale(1.12,.94)}}
-body.lit .hero{background:radial-gradient(circle at 50% 30%,#5a4a12,var(--night) 70%)}
-.hero{transition:background .6s}
-.thali.glow{box-shadow:0 0 0 .5rem #8d969c,0 0 5rem #f2a900aa}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--marigold);
+  background: transparent;
+  color: var(--rice);
+  padding: .55rem 1.2rem;
+  border-radius: 2rem;
+}
+
+button:hover,
+button[aria-pressed="true"] {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+body.lit .hero {
+  background: radial-gradient(circle at 50% 30%, #5a4a12, var(--night) 70%);
+}
+
+.hero {
+  transition: background .6s;
+}
+
+.thali.glow {
+  box-shadow: 0 0 0 .5rem #8d969c, 0 0 5rem #f2a900aa;
+}
+
 
 .names{columns:2;column-gap:2rem;padding-left:1.2rem}
 .names li{break-inside:avoid;margin-bottom:.4rem}
@@ -106,7 +129,7 @@ footer{text-align:center;padding:3rem 1rem;font-size:.92rem;opacity:.8;border-to
   <div class="offering">
     <h3>Image</h3>
     <p class="by">Drawing by Miranda</p>
-    <div class="slot"><code>&lt;img src="amma.jpg" alt="..."&gt;</code></div>
+    <!-- <div class="slot"><code>&lt;img src="amma.jpg" alt="..."&gt;</code></div> -->
     <p>The drawing of the goddess was inspired by the different images of the deities we have seen throughout this course, specifically the trimurtis and the manifestations of Devi. First and foremost, the image of Dining Hall Amma shows the goddess with three heads, each representing how she manifests differently in each dining hall but that she comes from one central deity. For each manifestation she is holding a different food item to represent the different environment and feeling that each dining hall provides. For Ross Amma this is a reliable, satisfying burger, for Proctor Amma a comforting, homey bowl of stew, and for Atwater Amma a healthy and refreshing bowl of fruits and vegetables. This idea came from how images of other Hindu deities are often holding and wearing items that are important to their identities. Each manifestation is also wearing a different colored crown to further differentiate each as also shown in images of other Hindu deities. This image also shows Proctor Amma at the center and the two other manifestations around her. This is because Proctor is the oldest current dining hall on Middlebury’s campus. Proctor Amma is also holding a spoon to represent the goddesses' overall powers regarding food. Finally, the goddess has a Middlebury student ID hanging around her belt to combine how goddesses often wear accessories and jewelry and that Dining Hall Amma is worshipped by swiping your ID when entering the dining hall.
 </p>
   </div>
@@ -114,19 +137,21 @@ footer{text-align:center;padding:3rem 1rem;font-size:.92rem;opacity:.8;border-to
   <div class="offering">
     <h3>Rap song</h3>
     <p class="by">Written by Tim</p>
-    <div class="slot"><code>&lt;audio controls src="rap.mp3"&gt;&lt;/audio&gt;</code></div>
+    <!-- <div class="slot"><code>&lt;audio controls src="rap.mp3"&gt;&lt;/audio&gt;</code></div> -->
+    <p>Explanation</p>
   </div>
 
   <div class="offering">
     <h3>TikTok</h3>
     <p class="by">Created by Calvin</p>
     <div class="slot">Link?</div>
+    <p>Explanation</p>
   </div>
 
   <div class="offering">
     <h3>This website</h3>
     <p class="by">Built by Shingo</p>
-    <p></p>
+    <p>Explanation</p>
   </div>
 </section>
 
