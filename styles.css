@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 :root{
   --night:#C41E3A; --night2:#FFB8B8; --marigold:#f2a900; --hibiscus:#b5173a;
   --steel:#d9dee2; --rice:#fbf8f0; --ink:#1a1a17;
-  --display:'Rozha One', Georgia, serif; --body:'Mukta', system-ui, sans-serif;
+  --display:'Rozha One', Georgia, serif; --body:'Tiro Devanagari Hindi', Georgia, serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
