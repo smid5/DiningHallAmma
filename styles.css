@@ -1,0 +1,165 @@
+:root{
+  --night:#C41E3A; --night2:#FFB8B8; --marigold:#f2a900; --hibiscus:#b5173a;
+  --steel:#d9dee2; --rice:#fbf8f0; --ink:#1a1a17;
+  --display:'Rozha One', Georgia, serif; --body:'Mukta', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--rice);font-family:var(--body);font-size:1.1rem;line-height:1.7}
+a{color:var(--marigold)}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,8vw,5rem)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--marigold)}
+nav{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid #ffffff22;padding:.6rem 1rem;display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;color:var(--rice);font-size:.95rem}
+nav a:hover{color:var(--marigold)}
+section{max-width:46rem;margin:0 auto;padding:4.5rem 1.4rem}
+.hero{text-align:center;max-width:none;padding-top:3rem;background:radial-gradient(circle at 50% 30%,var(--night2),var(--night) 70%)}
+.mantra{font-family:var(--display);color:var(--marigold);font-size:1.3rem;margin:.2rem 0 1.6rem}
+.sub{max-width:34rem;margin:1rem auto 0}
+
+/* the thali: a steel dining-hall tray that holds her image */
+.thali{width:min(78vw,22rem);aspect-ratio:1;margin:1.5rem auto;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f4f6f8,var(--steel) 55%,#9aa3aa);
+  padding:1.1rem;box-shadow:0 0 0 .5rem #8d969c,0 1.5rem 3rem #0008}
+.thali-inner{width:100%;height:100%;border-radius:50%;border:2px dashed #6b747a;display:grid;place-items:center;
+  text-align:center;color:var(--ink);padding:1.4rem;overflow:hidden;background:var(--rice)}
+.thali-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.thali-inner span{font-size:.95rem}
+  
+/* controls and lighting effects */
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--marigold);
+  background: transparent;
+  color: var(--rice);
+  padding: .55rem 1.2rem;
+  border-radius: 2rem;
+}
+
+button:hover,
+button[aria-pressed="true"] {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+/* 1. Make .hero relative so we can layer a smooth-fading glow behind it */
+.hero {
+  position: relative;
+  text-align: center;
+  max-width: none;
+  padding-top: 3rem;
+  background: radial-gradient(circle at 50% 30%, var(--night2), var(--night) 70%);
+  z-index: 1;
+}
+
+/* 2. Create a pseudo-element for the lit state so we can smoothly animate opacity */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Warm crimson-amber center fading into your base red, avoiding muddy browns */
+  background: radial-gradient(circle at 50% 35%, #ff8c1a 0%, #d9381e 38%, var(--night) 75%);
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.lit .hero::before {
+  opacity: 1;
+}
+
+/* 3. Layer the thali glow (tight bright core + wide soft halo) and animate it */
+.thali {
+  width: min(78vw, 22rem);
+  aspect-ratio: 1;
+  margin: 1.5rem auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4f6f8, var(--steel) 55%, #9aa3aa);
+  padding: 1.1rem;
+  box-shadow: 0 0 0 .5rem #8d969c, 0 1.5rem 3rem #0008;
+  transition: box-shadow 0.8s ease-in-out;
+}
+
+.thali.glow {
+  box-shadow: 
+    0 0 0 .5rem #b08d57,            /* Warm brass tint on the outer rim */
+    0 0 1.5rem #ffcf40cc,           /* Tight, bright inner flame glow */
+    0 0 4.5rem #f2a90088,           /* Medium marigold halo */
+    0 0 8rem #ff6a0055;             /* Wide warm ambient spill */
+}
+
+.slot {
+  width: 100%;
+  text-align: center; /* Optional: centers the image */
+}
+
+.slot img {
+  max-width: 100%;  /* Prevents the image from exceeding the container's width */
+  max-height: 80vh; /* Optional: prevents tall images from exceeding 80% of the screen height */
+  height: auto;     /* Keeps the original aspect ratio so it doesn't stretch */
+  display: block;
+  margin: 0 auto;   /* Centers the block image */
+}
+
+
+
+.names{columns:2;column-gap:2rem;padding-left:1.2rem}
+.names li{break-inside:avoid;margin-bottom:.4rem}
+.names small{opacity:.75}
+.offering{border-left:4px solid var(--marigold);padding:.2rem 0 .2rem 1.2rem;margin:2rem 0}
+.offering h3{margin-bottom:.2rem}
+.by{font-size:.95rem;opacity:.75;margin:0 0 .6rem}
+.slot{background:#ffffff12;border:1px dashed #ffffff55;padding:1.2rem;border-radius:.4rem;font-size:.98rem}
+.note{font-size:.92rem;opacity:.8}
+.placeholder-tag{color:var(--marigold);font-size:.9rem}
+.plate{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.plate button{font-size:1rem;padding:.4rem 1rem}
+#offered{min-height:3rem;background:var(--steel);color:var(--ink);border-radius:.5rem;padding:.8rem 1rem;margin-top:.6rem}
+textarea{width:100%;font:inherit;padding:.7rem;border-radius:.4rem;border:0;min-height:5rem}
+#petitions p{background:#ffffff12;padding:.6rem 1rem;border-radius:.4rem;margin:.5rem 0}
+#blessing{font-family:var(--display);font-size:1.5rem;color:var(--marigold);min-height:3.5rem;margin-top:1.2rem}
+.aarti{font-style:italic;white-space:pre-line}
+footer{text-align:center;padding:3rem 1rem;font-size:.92rem;opacity:.8;border-top:1px solid #ffffff22}
+@media (max-width:34rem){.names{columns:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* Separate-page navigation and prasad donation dialog */
+nav a{padding:.2rem 0;border-bottom:2px solid transparent}
+nav a[aria-current="page"]{color:var(--marigold);border-bottom-color:var(--marigold)}
+main{min-height:calc(100vh - 4rem)}
+section .intro{font-size:1.2rem}
+.dialog{width:min(92vw,32rem);max-height:90vh;max-height:90dvh;overflow:auto;
+  background:var(--rice);color:var(--ink);border:2px solid var(--marigold);border-radius:1rem;
+  padding:1.5rem;box-shadow:0 1rem 4rem #0006;font:inherit}
+.dialog::backdrop{background:#1a0a0bd0}
+.dialog h2{color:var(--hibiscus);margin:.5rem 0}
+.dialog p{margin:.6rem 0 1rem}
+.dialog label{display:block;font-weight:600;margin:1rem 0 .3rem}
+.dialog input,.dialog select,.dialog textarea{width:100%;font:inherit;color:var(--ink);background:white;
+  border:1px solid #a59d91;border-radius:.4rem;padding:.55rem .7rem}
+.dialog textarea{min-height:5rem;resize:vertical}
+.dialog button{color:var(--ink);border-color:var(--hibiscus)}
+.dialog button:hover{background:#f9dfb1;color:var(--ink)}
+.dialog .primary{background:var(--hibiscus);color:var(--rice);border-color:var(--hibiscus);font-weight:600}
+.dialog .primary:hover{background:#8f102c;color:var(--rice)}
+.dialog .dialog-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.dialog .close{font-size:1.4rem;line-height:1;padding:.4rem .65rem;border:0}
+.dialog .close:hover{background:#eaded5}
+.dialog .demo-note{background:#f1e9dc;padding:.75rem .9rem;border-radius:.4rem;font-size:.95rem}
+.dialog #donationStatus:not(:empty){margin-top:1rem;border-left:3px solid var(--hibiscus);padding-left:.75rem}
+.dialog .controls{justify-content:flex-start}
+#bellStatus{min-height:1.6em;margin:.4rem auto 0;max-width:32rem}
+@media(max-width:34rem){nav{gap:.35rem .9rem}.hero{padding-top:2.5rem}}
+
