@@ -45,85 +45,55 @@ donationForm.addEventListener('submit', event => {
   const amount = Number(document.getElementById('amount').value);
   const formatted = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'}).format(amount);
   const suggestion = document.getElementById('desserts').value.trim();
-  status.textContent = `Demo offering: ${formatted}${suggestion ? ' · Dessert suggestion: ' + suggestion : ''}. No money was charged and nothing was submitted.`;
+  status.textContent = `Demo offering: ${formatted}${suggestion ? ' · Dessert suggestion: ' + suggestion : ''}.`;
 });
 
-// Bronze temple bell: strong, fast clapper impacts plus inharmonic metal modes.
-// No external sound file or autoplay; a click triggers two uneven strikes.
-let ctx, master, impactBuffer;
-let lastStrike = -Infinity;
+// Play a rendered bronze bell recording, not a persistent AudioContext.
+// A fresh media element on every click recovers from stale playback state.
 const bellBtn = document.getElementById('bellBtn');
 const bellStatus = document.getElementById('bellStatus');
+const bellUrl = new URL('bell.wav', document.baseURI).href;
+let bellAudio = null;
+let playbackTimer;
 
-function initializeBell() {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) throw new Error('Web Audio is not supported');
-  ctx = new AudioContext();
-  const compressor = ctx.createDynamicsCompressor();
-  compressor.threshold.value = -12;
-  compressor.knee.value = 12;
-  compressor.ratio.value = 5;
-  compressor.attack.value = 0.002;
-  compressor.release.value = 0.16;
-  master = ctx.createGain();
-  master.gain.value = 0.72;
-  master.connect(compressor).connect(ctx.destination);
-  const length = Math.ceil(ctx.sampleRate * 0.075);
-  impactBuffer = ctx.createBuffer(1, length, ctx.sampleRate);
-  const samples = impactBuffer.getChannelData(0);
-  for (let i = 0; i < length; i++) {
-    samples[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.012));
+bellBtn.addEventListener('click', () => {
+  clearTimeout(playbackTimer);
+  const previous = bellAudio;
+  const audio = new Audio(bellUrl);
+  bellAudio = audio;
+  audio.preload = 'auto';
+  bellStatus.textContent = '';
+  if (previous) {
+    previous.pause();
+    previous.removeAttribute('src');
+    previous.load();
   }
-}
 
-function strike(time, strength, detune) {
-  // Frequency (Hz), relative strength, ring duration (seconds).
-  // Closely spaced modes add the characteristic rough metallic beating.
-  const modes = [
-    [478, 0.13, 2.1], [791, 0.17, 2.5], [806, 0.11, 1.8],
-    [1267, 0.22, 1.65], [1291, 0.12, 1.3], [1835, 0.21, 1.15],
-    [2429, 0.18, 0.85], [3093, 0.16, 0.66], [3977, 0.12, 0.48],
-    [5140, 0.08, 0.32], [6792, 0.035, 0.19]
-  ];
-  for (const [frequency, level, decay] of modes) {
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-    oscillator.type = 'sine';
-    oscillator.frequency.value = frequency * detune;
-    gain.gain.setValueAtTime(0.0001, time);
-    gain.gain.exponentialRampToValueAtTime(level * strength, time + 0.002);
-    gain.gain.exponentialRampToValueAtTime(level * strength * 0.32, time + 0.055);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + decay);
-    oscillator.connect(gain).connect(master);
-    oscillator.start(time);
-    oscillator.stop(time + decay + 0.015);
+  function failed(error) {
+    if (bellAudio !== audio) return;
+    clearTimeout(playbackTimer);
+    console.warn('Bell playback failed:', error);
+    bellStatus.textContent = 'The bell could not play. Please click again and check your browser audio settings.';
   }
-  // Short, bright bronze-on-metal clapper transient.
-  const noise = ctx.createBufferSource();
-  noise.buffer = impactBuffer;
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.value = 3400;
-  filter.Q.value = 0.8;
-  const hit = ctx.createGain();
-  hit.gain.value = 0.65 * strength;
-  noise.connect(filter).connect(hit).connect(master);
-  noise.start(time);
-}
 
-bellBtn.addEventListener('click', async () => {
-  try {
-    if (!ctx) initializeBell();
-    if (ctx.state !== 'running') await ctx.resume();
-    // Prevent rapid clicking from stacking large numbers of loud strikes.
-    if (ctx.currentTime - lastStrike < 0.55) return;
-    lastStrike = ctx.currentTime;
-    const now = ctx.currentTime + 0.015;
-    strike(now, 1, 1);
-    strike(now + 0.21, 0.70, 1.002);
+  audio.addEventListener('playing', () => {
+    if (bellAudio !== audio) return;
+    clearTimeout(playbackTimer);
     bellStatus.textContent = '';
+  });
+  audio.addEventListener('error', () => failed(audio.error));
+  // A stalled load must not leave the button permanently unresponsive.
+  playbackTimer = setTimeout(() => {
+    if (bellAudio !== audio) return;
+    audio.pause();
+    failed(new Error('Playback did not start in time'));
+  }, 8000);
+
+  try {
+    // Call play directly in the user gesture; do not await anything first.
+    const playback = audio.play();
+    if (playback) playback.catch(failed);
   } catch (error) {
-    console.error('Bell failed:', error);
-    bellStatus.textContent = 'The bell could not play. Check your browser audio settings.';
+    failed(error);
   }
 });

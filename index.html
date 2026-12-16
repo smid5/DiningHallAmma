@@ -12,7 +12,7 @@
 <nav aria-label="Main navigation">
   <a href="index.html" aria-current="page">Darshan</a>
   <a href="about.html">About the Goddess</a>
-  <a href="origin.html">Origins</a>
+  <a href="actions.html">What she does</a>
   <a href="worship.html">How to Worship</a>
   <a href="narratives.html">Narratives</a>
   <a href="repertoire.html">Ritual Repertoire</a>
@@ -32,7 +32,7 @@
     <button id="bellBtn" type="button">Ring the bell</button>
     <button id="donateBtn" type="button" aria-haspopup="dialog">Donate for prasad</button>
   </div>
-  <p class="note" style="margin-top:1rem">Light the lamp and ring the bell to receive the darshan of the goddess. Alumni can also offer a contribution toward prasad to be prepared and shared in the dining halls.</p>
+  <p class="note" style="margin-top:1rem">Light the lamp and ring the bell to receive the darshan of the goddess. Devotees can also offer a contribution toward a prasad to be prepared in the dining halls.</p>
   <p class="note" id="bellStatus" role="status"></p>
 </section>
 
@@ -41,8 +41,7 @@
     <h2 id="prasadTitle">Donate for prasad</h2>
     <button class="close" id="closePrasad" type="button" aria-label="Close donation form">&times;</button>
   </div>
-  <p>Alumni can make an offering toward a sweet dish prepared by the dining hall and shared with the campus community as prasad.</p>
-  <p class="demo-note" id="donationNotice">Class-project demonstration: no payments are collected, and suggestions are not sent to the dining hall.</p>
+  <p>Alumni can make an offering toward a prasad.</p>
   <form id="donationForm" method="post">
     <label for="amount">Donation amount (USD)</label>
     <input id="amount" name="amount" type="number" min="1" step="0.01" value="25" required inputmode="decimal">
@@ -54,10 +53,9 @@
       <option value="atwater">Atwater</option>
     </select>
     <label for="desserts">Dessert suggestions (optional)</label>
-    <textarea id="desserts" name="desserts" maxlength="500" placeholder="For example: kheer, halwa, laddus, or your favorite dining hall dessert."></textarea>
-    <p class="note">Suggestions are optional; the dining hall would choose what it can prepare.</p>
+    <textarea id="desserts" name="desserts" maxlength="500" placeholder="Any suggestions for the particular food."></textarea>
     <div class="controls">
-      <button type="submit" class="primary" id="donationSubmit">Preview donation</button>
+      <button type="submit" class="primary" id="donationSubmit">Donate (just demo button)</button>
     </div>
     <div id="donationStatus" role="status" aria-live="polite"></div>
   </form>
