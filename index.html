@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dining Hall Amma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#12302b; --night2:#1b4039; --marigold:#f2a900; --hibiscus:#b5173a;
+  --steel:#d9dee2; --rice:#fbf8f0; --ink:#1a1a17;
+  --display:'Rozha One', Georgia, serif; --body:'Mukta', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--rice);font-family:var(--body);font-size:1.1rem;line-height:1.7}
+a{color:var(--marigold)}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,8vw,5rem)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--marigold)}
+nav{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid #ffffff22;padding:.6rem 1rem;display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+nav a{text-decoration:none;color:var(--rice);font-size:.95rem}
+nav a:hover{color:var(--marigold)}
+section{max-width:46rem;margin:0 auto;padding:4.5rem 1.4rem}
+.hero{text-align:center;max-width:none;padding-top:3rem;background:radial-gradient(circle at 50% 30%,var(--night2),var(--night) 70%)}
+.mantra{font-family:var(--display);color:var(--marigold);font-size:1.3rem;margin:.2rem 0 1.6rem}
+.sub{max-width:34rem;margin:1rem auto 0}
+
+/* the thali: a steel dining-hall tray that holds her image */
+.thali{width:min(78vw,22rem);aspect-ratio:1;margin:1.5rem auto;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f4f6f8,var(--steel) 55%,#9aa3aa);
+  padding:1.1rem;box-shadow:0 0 0 .5rem #8d969c,0 1.5rem 3rem #0008}
+.thali-inner{width:100%;height:100%;border-radius:50%;border:2px dashed #6b747a;display:grid;place-items:center;
+  text-align:center;color:var(--ink);padding:1.4rem;overflow:hidden;background:var(--rice)}
+.thali-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.thali-inner span{font-size:.95rem}
+
+/* lamp and bell */
+.controls{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+button{font:inherit;cursor:pointer;border:2px solid var(--marigold);background:transparent;color:var(--rice);
+  padding:.55rem 1.2rem;border-radius:2rem}
+button:hover,button[aria-pressed="true"]{background:var(--marigold);color:var(--ink)}
+.lamp{display:inline-block;width:2.4rem;height:1.4rem;position:relative;vertical-align:middle;margin-right:.5rem}
+.lamp::before{content:"";position:absolute;bottom:0;left:0;right:0;height:.8rem;background:var(--hibiscus);border-radius:0 0 2rem 2rem}
+.flame{position:absolute;left:50%;bottom:.7rem;width:.7rem;height:1.1rem;margin-left:-.35rem;background:linear-gradient(#fff3b0,var(--marigold));
+  border-radius:50% 50% 50% 50%/70% 70% 30% 30%;opacity:0;transform:scale(.2);transition:opacity .3s,transform .3s;transform-origin:bottom}
+.lit .flame{opacity:1;transform:scale(1);animation:flicker 1.4s infinite alternate}
+@keyframes flicker{to{transform:scale(1.12,.94)}}
+body.lit .hero{background:radial-gradient(circle at 50% 30%,#5a4a12,var(--night) 70%)}
+.hero{transition:background .6s}
+.thali.glow{box-shadow:0 0 0 .5rem #8d969c,0 0 5rem #f2a900aa}
+
+.names{columns:2;column-gap:2rem;padding-left:1.2rem}
+.names li{break-inside:avoid;margin-bottom:.4rem}
+.names small{opacity:.75}
+.offering{border-left:4px solid var(--marigold);padding:.2rem 0 .2rem 1.2rem;margin:2rem 0}
+.offering h3{margin-bottom:.2rem}
+.by{font-size:.95rem;opacity:.75;margin:0 0 .6rem}
+.slot{background:#ffffff12;border:1px dashed #ffffff55;padding:1.2rem;border-radius:.4rem;font-size:.98rem}
+.note{font-size:.92rem;opacity:.8}
+.placeholder-tag{color:var(--marigold);font-size:.9rem}
+.plate{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.plate button{font-size:1rem;padding:.4rem 1rem}
+#offered{min-height:3rem;background:var(--steel);color:var(--ink);border-radius:.5rem;padding:.8rem 1rem;margin-top:.6rem}
+textarea{width:100%;font:inherit;padding:.7rem;border-radius:.4rem;border:0;min-height:5rem}
+#petitions p{background:#ffffff12;padding:.6rem 1rem;border-radius:.4rem;margin:.5rem 0}
+#blessing{font-family:var(--display);font-size:1.5rem;color:var(--marigold);min-height:3.5rem;margin-top:1.2rem}
+.aarti{font-style:italic;white-space:pre-line}
+footer{text-align:center;padding:3rem 1rem;font-size:.92rem;opacity:.8;border-top:1px solid #ffffff22}
+@media (max-width:34rem){.names{columns:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <a href="#avahana">Invocation</a><a href="#katha">Katha</a><a href="#names">Names</a>
+  <a href="#offerings">Offerings</a><a href="#puja">Worship</a><a href="#aarti">Aarti</a><a href="#prasad">Prasad</a>
+</nav>
+
+<section class="hero" id="avahana">
+  <p class="mantra">ॐ भोजनमात्रे नमः<br><span style="font-size:1rem;opacity:.8">Om Bhojana-Mātre Namaḥ: salutations to the Mother of Meals</span></p>
+  <h1>Dining Hall Amma</h1>
+  <p class="sub">She who feeds the students and honors the hands that serve them. Come as you are, tray in hand.</p>
+
+  <div class="thali" id="thali" role="img" aria-label="Image of Dining Hall Amma on a steel tray">
+    <div class="thali-inner">
+      <!-- Replace the span with: <img src="amma.jpg" alt="Drawing of Dining Hall Amma"> -->
+      <span>Darshan: the group's drawing of Amma goes here.</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="lampBtn" aria-pressed="false"><span class="lamp"><span class="flame"></span></span>Light the lamp</button>
+    <button id="bellBtn">Ring the bell</button>
+  </div>
+  <p class="note" style="margin-top:1rem">Light the lamp and ring the bell to begin. Darshan means seeing and being seen: she looks back.</p>
+</section>
+
+<section id="katha">
+  <h2>Katha: how she came to be</h2>
+  <p class="placeholder-tag">Draft text. Replace with the group's finished narrative.</p>
+  <p>Long before the swipe card and the meal plan, students came to the dining hall hungry and tired, carrying exams on their backs. The tray line was long, the food was uncertain, and the staff worked hours no one thanked them for.</p>
+  <p>In the hungriest week of the semester, a dishwasher named in no record paused over the steam and wished for two things at once: that no student leave the hall empty, and that no worker leave it unseen. That double wish, made over a sink of warm water and a stack of steel trays, is where Amma first appeared.</p>
+  <p>Like Annapurna, who fills the begging bowl of Shiva himself, Amma gives food without asking who deserves it. Unlike Annapurna, she lives in a building with a hairnet policy. She is the local form of a very old idea: that feeding others is sacred work, and that the kitchen is a shrine.</p>
+  <h3>What she does</h3>
+  <p>She keeps the line moving, makes the soup taste like someone cared, and lets the last tray of the night be a full one. To staff she gives fair shifts, kind managers, and the dignity of being thanked by name. Her devotees are students, dining workers, and anyone who has ever eaten alone and been glad of a warm plate.</p>
+  <p class="note">Told by: students and dining staff of this campus. Her devotion is local, not pan-Hindu.</p>
+</section>
+
+<section id="names">
+  <h2>Her names</h2>
+  <p>Devotees call on a goddess by many names. A few of hers (the group can add more):</p>
+  <ol class="names">
+    <li>Dining Hall Amma <small>(the name everyone uses)</small></li>
+    <li>Bhojana-Mātā <small>Mother of Meals</small></li>
+    <li>Thali-Dhāriṇī <small>She who holds the tray</small></li>
+    <li>Annadā <small>Giver of food</small></li>
+    <li>Sevā-Rakṣiṇī <small>Protector of those who serve</small></li>
+    <li>Late-Night Amma <small>She who keeps the grill open</small></li>
+    <li>Swipe-Mātā <small>She who forgives the card that won't scan</small></li>
+  </ol>
+  <h3>How to picture her</h3>
+  <p>She stands behind the serving line in a steel-grey apron, four arms: one ladling soup, one holding a tray, one raised in blessing, and one holding a staff member's hand. A ring of steam rises behind her like a halo.</p>
+</section>
+
+<section id="offerings">
+  <h2>Offerings from her devotees</h2>
+  <p>Each group member has brought something to lay before her.</p>
+
+  <div class="offering">
+    <h3>Darshan: her image</h3>
+    <p class="by">Drawing by [name]</p>
+    <div class="slot">Add the drawing here, and also in the thali at the top. <code>&lt;img src="amma.jpg" alt="..."&gt;</code></div>
+  </div>
+
+  <div class="offering">
+    <h3>Rap: a song of praise</h3>
+    <p class="by">Written and performed by [name]</p>
+    <div class="slot">Embed the audio or video here, e.g. <code>&lt;audio controls src="rap.mp3"&gt;&lt;/audio&gt;</code>, and paste the lyrics below it.</div>
+  </div>
+
+  <div class="offering">
+    <h3>TikTok: Amma online</h3>
+    <p class="by">Created by [name]</p>
+    <div class="slot">Link to the TikTok page, or embed a video. For diaspora and campus devotees far from the dining hall, this is how she travels.</div>
+  </div>
+
+  <div class="offering">
+    <h3>Website: this puja</h3>
+    <p class="by">Built by [your name]</p>
+    <p>This site is organized like a home puja: invoke her, see her, hear her story, say her names, make offerings, sing the aarti, and take prasad. The group's work is the set of offerings; the site is the altar that holds them.</p>
+  </div>
+</section>
+
+<section id="puja">
+  <h2>Worship at home (or in the dining hall)</h2>
+  <p>Offer her a plate. Choose what you would put on the tray.</p>
+  <div class="plate" id="plate">
+    <button>Rice</button><button>Dal</button><button>Roti</button><button>Mango</button>
+    <button>Chai</button><button>Pizza night</button><button>Soft-serve</button><button>A thank-you to staff</button>
+  </div>
+  <div id="offered" aria-live="polite">Your tray is empty.</div>
+
+  <h3 style="margin-top:2.5rem">Leave a petition</h3>
+  <p>Devotees bring vows and requests to a goddess. Write yours. (It stays on this page only and isn't saved.)</p>
+  <textarea id="petition" aria-label="Your petition to Amma" placeholder="Amma, may the line be short and the soup hot..."></textarea>
+  <p><button id="petBtn">Offer this petition</button></p>
+  <div id="petitions" aria-live="polite"></div>
+</section>
+
+<section id="aarti">
+  <h2>Aarti: closing song</h2>
+  <p class="placeholder-tag">Draft. Swap in a verse from the group's rap or write your own.</p>
+  <p class="aarti">Jai Dining Hall Amma, jai Annadā Mātā,
+Tray in every hand, ladle in yours, Mātā.
+Steam rises like incense, the line moves on,
+All who come hungry leave fed, jai ho, jai ho.</p>
+  <p class="note">Aarti is sung while a lamp is waved before the deity. Click the lamp at the top while you read.</p>
+</section>
+
+<section id="prasad">
+  <h2>Prasad: take something with you</h2>
+  <p>After worship, devotees receive a blessing in the form of food that has been offered to the deity. Here is a blessing instead.</p>
+  <button id="prasadBtn">Receive prasad</button>
+  <div id="blessing" aria-live="polite"></div>
+</section>
+
+<footer>
+  Created for RELI 0140, Hindu Traditions of India, Fall 2026.<br>
+  By [group member names]. Dining Hall Amma is a fictional goddess created for a class project.
+</footer>
+
+<script>
+const body = document.body, thali = document.getElementById('thali');
+const lampBtn = document.getElementById('lampBtn');
+
+lampBtn.addEventListener('click', () => {
+  const on = lampBtn.getAttribute('aria-pressed') !== 'true';
+  lampBtn.setAttribute('aria-pressed', on);
+  lampBtn.classList.toggle('lit', on);
+  body.classList.toggle('lit', on);
+  thali.classList.toggle('glow', on);
+  lampBtn.lastChild.textContent = on ? 'Lamp is lit' : 'Light the lamp';
+});
+
+// Bell: a few inharmonic partials with a slow decay, made with WebAudio (no sound files needed)
+let ctx;
+document.getElementById('bellBtn').addEventListener('click', () => {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    [880, 1320, 2217, 3010].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.25 / (i + 1), now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.5 - i * 0.5);
+      o.connect(g).connect(ctx.destination);
+      o.start(now); o.stop(now + 3.6);
+    });
+  } catch (e) { /* audio unavailable; fail quietly */ }
+});
+
+// Offerings on the tray
+const offered = [];
+document.getElementById('plate').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const item = e.target.textContent;
+  if (!offered.includes(item)) offered.push(item);
+  document.getElementById('offered').textContent = 'On the tray: ' + offered.join(', ') + '.';
+});
+
+// Petitions (in-page only)
+document.getElementById('petBtn').addEventListener('click', () => {
+  const t = document.getElementById('petition');
+  const text = t.value.trim();
+  if (!text) return;
+  const p = document.createElement('p');
+  p.textContent = text;
+  document.getElementById('petitions').prepend(p);
+  t.value = '';
+});
+
+// Prasad blessings
+const blessings = [
+  'May your tray be full and your line be short.',
+  'May the soup be hot and the staff be thanked.',
+  'May you never eat alone tonight.',
+  'May the last portion always be yours.',
+  'May every hand that fed you be fed in turn.'
+];
+document.getElementById('prasadBtn').addEventListener('click', () => {
+  document.getElementById('blessing').textContent = blessings[Math.floor(Math.random() * blessings.length)];
+});
+</script>
+</body>
+</html>
